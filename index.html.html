@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRAPHIST.FOUNDRY — Graphic &amp; Brand Identity Designer</title>
+    <!-- Google Fonts: Plus Jakarta Sans, Instrument Serif & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Instrument Serif"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        primary: {
+                            500: '#f43f5e',
+                            600: '#e11d48',
+                        },
+                        accent: {
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --bg-primary: #faf9f6;
+            --bg-secondary: #ffffff;
+            --text-primary: #111827;
+            --border-color: rgba(229, 231, 235, 0.9);
+            --glass-bg: rgba(250, 249, 246, 0.85);
+            --card-shadow: 0 10px 28px -8px rgba(17, 24, 39, 0.06);
+        }
+
+        html.dark {
+            --bg-primary: #09090b;
+            --bg-secondary: #121216;
+            --text-primary: #fafafa;
+            --border-color: rgba(39, 39, 42, 0.9);
+            --glass-bg: rgba(9, 9, 11, 0.85);
+            --card-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.5);
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .editorial-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            letter-spacing: -0.035em;
+            line-height: 1.1;
+        }
+
+        .editorial-subheading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            letter-spacing: -0.025em;
+            line-height: 1.2;
+        }
+
+        .studio-grid {
+            background-size: 32px 32px;
+            background-image: 
+                linear-gradient(to right, rgba(139, 92, 246, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(139, 92, 246, 0.04) 1px, transparent 1px);
+        }
+
+        .glass-nav {
+            background: var(--glass-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .glass-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(244, 63, 94, 0.45);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #f43f5e 0%, #8b5cf6 60%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .bleed-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-primary-500 selection:text-white relative overflow-x-hidden studio-grid">
+
+    <!-- ==========================================
+         1. MINIMAL STICKY NAVBAR
+         ========================================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-18 sm:h-20">
+                <!-- Larger Studio Brand Logo -->
+                <a href="#home" class="flex items-center gap-3 text-xl sm:text-2xl font-extrabold tracking-tight">
+                    <img src="images/light mood.png" alt="Graphist Foundry Logo" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl object-cover block dark:hidden shadow-sm">
+                    <img src="images/nm.png" alt="Graphist Foundry Logo" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl object-cover hidden dark:block shadow-sm">
+                    <span>GRAPHIST<span class="text-primary-500">.</span>FOUNDRY</span>
+                </a>
+
+                <!-- 3 Clean Anchor Links -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#work" class="text-sm font-medium hover:text-primary-500 transition-colors">Work</a>
+                    <a href="#expertise" class="text-sm font-medium hover:text-primary-500 transition-colors">Expertise</a>
+                    <a href="#contact" class="text-sm font-medium hover:text-primary-500 transition-colors">Contact</a>
+                </nav>
+
+                <!-- Theme Toggle & Mobile Menu Button -->
+                <div class="flex items-center gap-2.5">
+                    <button id="theme-toggle" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white/70 dark:bg-zinc-900/70 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all text-zinc-700 dark:text-zinc-200">
+                        <i id="theme-icon" class="fas fa-moon text-sm"></i>
+                    </button>
+
+                    <!-- Desktop Hire Me CTA -->
+                    <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-500 text-white text-xs sm:text-sm font-semibold shadow-sm transition-all">
+                        <span>Hire Me</span>
+                        <i class="fas fa-arrow-right text-[11px]"></i>
+                    </a>
+
+                    <button id="mobile-menu-btn" aria-label="Open Navigation Menu" class="md:hidden p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-200">
+                        <i id="mobile-menu-icon" class="fas fa-bars text-base"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-lg">
+            <div class="px-4 pt-2 pb-5 space-y-1">
+                <a href="#work" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium hover:bg-zinc-100 dark:hover:bg-zinc-900 hover:text-primary-500 transition-colors">Work</a>
+                <a href="#expertise" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium hover:bg-zinc-100 dark:hover:bg-zinc-900 hover:text-primary-500 transition-colors">Expertise</a>
+                <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium hover:bg-zinc-100 dark:hover:bg-zinc-900 hover:text-primary-500 transition-colors">Contact</a>
+                <div class="pt-2 px-1">
+                    <a href="#contact" class="mobile-nav-link flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-primary-600 hover:bg-primary-500 text-white text-sm font-semibold transition-all">
+                        <span>Hire Me</span>
+                        <i class="fas fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==========================================
+             2. CLEAN HERO SECTION
+             ========================================== -->
+        <section id="home" class="pt-32 pb-20 sm:pt-36 sm:pb-24 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <!-- Hero Left Copy -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <span class="inline-block font-mono text-xs uppercase tracking-widest text-primary-500 font-medium">
+                            Graphic &amp; Brand Identity Designer
+                        </span>
+
+                        <h1 class="editorial-heading text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold max-w-2xl mx-auto lg:mx-0">
+                            Crafting Distinctive <span class="font-serif italic font-normal text-gradient pr-1">Visual Identities</span> &amp; Print Systems.
+                        </h1>
+
+                        <p class="text-base sm:text-[17px] text-zinc-600 dark:text-zinc-400 max-w-xl mx-auto lg:mx-0 leading-[1.65]">
+                            Independent graphic design studio focused on purposeful logo marks, cohesive brand systems, tactile packaging, and Swiss-inspired print design.
+                        </p>
+
+                        <!-- 5 Specialty Pills -->
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-1">
+                            <span class="px-3 py-1 rounded-lg bg-zinc-200/70 dark:bg-zinc-800/80 text-xs font-mono text-zinc-700 dark:text-zinc-300">Logo Design</span>
+                            <span class="px-3 py-1 rounded-lg bg-zinc-200/70 dark:bg-zinc-800/80 text-xs font-mono text-zinc-700 dark:text-zinc-300">Brand Identity</span>
+                            <span class="px-3 py-1 rounded-lg bg-zinc-200/70 dark:bg-zinc-800/80 text-xs font-mono text-zinc-700 dark:text-zinc-300">Poster Design</span>
+                            <span class="px-3 py-1 rounded-lg bg-zinc-200/70 dark:bg-zinc-800/80 text-xs font-mono text-zinc-700 dark:text-zinc-300">Packaging Design</span>
+                            <span class="px-3 py-1 rounded-lg bg-zinc-200/70 dark:bg-zinc-800/80 text-xs font-mono text-zinc-700 dark:text-zinc-300">Business Card Design</span>
+                        </div>
+
+                        <!-- Direct Actions -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+                            <a href="#contact" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-primary-600 hover:bg-primary-500 text-white font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2">
+                                <span>Hire Me</span>
+                                <i class="fas fa-paper-plane text-xs"></i>
+                            </a>
+                            <a href="#work" class="w-full sm:w-auto px-7 py-3.5 rounded-xl glass-card font-semibold text-sm hover:border-primary-500 transition-all flex items-center justify-center gap-2">
+                                <span>View Selected Work</span>
+                                <i class="fas fa-arrow-down text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Hero Right: Compact Visual Artboard Preview Card -->
+                    <div class="lg:col-span-5">
+                        <div class="glass-card rounded-3xl p-5 sm:p-6">
+                            <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-zinc-200 dark:border-zinc-800">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-primary-500"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-accent-500"></span>
+                                </div>
+                                <span class="text-[11px] font-mono text-zinc-400">ARTBOARD // 1:1.618</span>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3.5">
+                                <!-- Vector Grid Construction -->
+                                <div class="rounded-2xl bg-zinc-950 p-3.5 flex flex-col items-center justify-center aspect-square border border-zinc-800">
+                                    <svg viewBox="0 0 120 120" class="w-full h-full">
+                                        <defs>
+                                            <linearGradient id="heroGrad" x1="0" y1="0" x2="1" y2="1">
+                                                <stop offset="0%" stop-color="#f43f5e"/>
+                                                <stop offset="100%" stop-color="#8b5cf6"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <line x1="0" y1="60" x2="120" y2="60" stroke="#27272a" stroke-width="0.75" stroke-dasharray="2 2"/>
+                                        <line x1="60" y1="0" x2="60" y2="120" stroke="#27272a" stroke-width="0.75" stroke-dasharray="2 2"/>
+                                        <circle cx="60" cy="60" r="42" fill="none" stroke="#3f3f46" stroke-width="0.75" stroke-dasharray="3 3"/>
+                                        <circle cx="60" cy="60" r="26" fill="none" stroke="#3f3f46" stroke-width="0.75"/>
+                                        <path d="M36 42 L84 42 L60 84 Z" fill="none" stroke="url(#heroGrad)" stroke-width="4" stroke-linejoin="round"/>
+                                        <circle cx="60" cy="56" r="7" fill="#fbbf24"/>
+                                    </svg>
+                                </div>
+
+                                <!-- Typography & Color Specimen -->
+                                <div class="flex flex-col justify-between gap-3">
+                                    <div class="rounded-2xl bg-gradient-to-br from-primary-500 to-accent-600 p-4 text-white flex-1 flex flex-col justify-between">
+                                        <span class="font-serif italic text-4xl leading-none">Aa</span>
+                                        <div>
+                                            <p class="text-xs font-bold tracking-tight">Type &amp; Grid</p>
+                                            <p class="text-[10px] opacity-85 font-mono">Editorial Specimen</p>
+                                        </div>
+                                    </div>
+                                    <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 p-3 flex items-center justify-between">
+                                        <div>
+                                            <p class="text-[10px] font-mono text-zinc-400">PRINT + DIGITAL</p>
+                                            <p class="text-xs font-bold">CMYK / RGB</p>
+                                        </div>
+                                        <div class="flex -space-x-1.5">
+                                            <span class="w-4 h-4 rounded-full bg-primary-500 ring-2 ring-white dark:ring-zinc-900"></span>
+                                            <span class="w-4 h-4 rounded-full bg-accent-500 ring-2 ring-white dark:ring-zinc-900"></span>
+                                            <span class="w-4 h-4 rounded-full bg-amber-400 ring-2 ring-white dark:ring-zinc-900"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             3. SELECTED WORK GALLERY (5 CATEGORY TABS)
+             ========================================== -->
+        <section id="work" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-zinc-200/70 dark:border-zinc-800/70">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <span class="text-primary-500 font-mono font-medium text-xs uppercase tracking-widest">Portfolio</span>
+                        <h2 class="editorial-subheading text-3xl sm:text-4xl font-extrabold mt-1.5">Selected <span class="font-serif italic font-normal text-primary-500">Work</span></h2>
+                    </div>
+                    <p class="text-zinc-600 dark:text-zinc-400 text-sm max-w-md">
+                        Select any of the 5 category tabs to view its projects, or click any card to inspect the brief and copy HEX colors.
+                    </p>
+                </div>
+
+                <!-- 5 Dedicated Category Tabs -->
+                <div class="flex flex-wrap items-center gap-2.5 mb-10" id="portfolio-filters" role="tablist">
+                    <button type="button" data-filter="logo" class="filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-primary-600 text-white shadow-sm transition-all">
+                        Logo Design
+                    </button>
+                    <button type="button" data-filter="branding" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold glass-card hover:text-primary-500 transition-all">
+                        Brand Identity
+                    </button>
+                    <button type="button" data-filter="poster" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold glass-card hover:text-primary-500 transition-all">
+                        Poster Design
+                    </button>
+                    <button type="button" data-filter="packaging" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold glass-card hover:text-primary-500 transition-all">
+                        Packaging Design
+                    </button>
+                    <button type="button" data-filter="business-card" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold glass-card hover:text-primary-500 transition-all">
+                        Business Card Design
+                    </button>
+                </div>
+
+                <!-- Portfolio Grid -->
+                <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             4. CORE DISCIPLINES & DESIGN TOOLS
+             ========================================== -->
+        <section id="expertise" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-zinc-200/70 dark:border-zinc-800/70">
+            <div class="max-w-6xl mx-auto">
+                <div class="mb-12">
+                    <span class="text-primary-500 font-mono font-medium text-xs uppercase tracking-widest">Expertise</span>
+                    <h2 class="editorial-subheading text-3xl sm:text-4xl font-extrabold mt-1.5">Core <span class="font-serif italic font-normal text-primary-500">Disciplines</span> &amp; Tools</h2>
+                </div>
+
+                <!-- 5 Clickable Specialty Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-12">
+                    <a href="#work" data-jump-filter="logo" class="specialty-jump-btn glass-card rounded-2xl p-5 flex flex-col justify-between group">
+                        <div>
+                            <span class="text-[11px] font-mono text-zinc-400">01</span>
+                            <h3 class="editorial-subheading text-base font-bold mt-1 group-hover:text-primary-500 transition-colors">Logo Design</h3>
+                            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-2 leading-relaxed">
+                                Geometric monograms, custom wordmarks, and scalable vector symbols.
+                            </p>
+                        </div>
+                        <span class="mt-4 text-xs font-semibold text-primary-500 flex items-center gap-1.5">
+                            <span>Open Logo Tab</span>
+                            <i class="fas fa-arrow-right text-[10px]"></i>
+                        </span>
+                    </a>
+
+                    <a href="#work" data-jump-filter="branding" class="specialty-jump-btn glass-card rounded-2xl p-5 flex flex-col justify-between group">
+                        <div>
+                            <span class="text-[11px] font-mono text-zinc-400">02</span>
+                            <h3 class="editorial-subheading text-base font-bold mt-1 group-hover:text-primary-500 transition-colors">Brand Identity</h3>
+                            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-2 leading-relaxed">
+                                Complete visual systems, color architecture, typography rules, and guidelines.
+                            </p>
+                        </div>
+                        <span class="mt-4 text-xs font-semibold text-primary-500 flex items-center gap-1.5">
+                            <span>Open Identity Tab</span>
+                            <i class="fas fa-arrow-right text-[10px]"></i>
+                        </span>
+                    </a>
+
+                    <a href="#work" data-jump-filter="poster" class="specialty-jump-btn glass-card rounded-2xl p-5 flex flex-col justify-between group">
+                        <div>
+                            <span class="text-[11px] font-mono text-zinc-400">03</span>
+                            <h3 class="editorial-subheading text-base font-bold mt-1 group-hover:text-primary-500 transition-colors">Poster Design</h3>
+                            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-2 leading-relaxed">
+                                Swiss typographic posters, campaign visuals, and large-format layouts.
+                            </p>
+                        </div>
+                        <span class="mt-4 text-xs font-semibold text-primary-500 flex items-center gap-1.5">
+                            <span>Open Poster Tab</span>
+                            <i class="fas fa-arrow-right text-[10px]"></i>
+                        </span>
+                    </a>
+
+                    <a href="#work" data-jump-filter="packaging" class="specialty-jump-btn glass-card rounded-2xl p-5 flex flex-col justify-between group">
+                        <div>
+                            <span class="text-[11px] font-mono text-zinc-400">04</span>
+                            <h3 class="editorial-subheading text-base font-bold mt-1 group-hover:text-primary-500 transition-colors">Packaging Design</h3>
+                            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-2 leading-relaxed">
+                                Folding cartons, luxury boxes, pouches, and botanical bottle labels.
+                            </p>
+                        </div>
+                        <span class="mt-4 text-xs font-semibold text-primary-500 flex items-center gap-1.5">
+                            <span>Open Packaging Tab</span>
+                            <i class="fas fa-arrow-right text-[10px]"></i>
+                        </span>
+                    </a>
+
+                    <a href="#work" data-jump-filter="business-card" class="specialty-jump-btn glass-card rounded-2xl p-5 flex flex-col justify-between group">
+                        <div>
+                            <span class="text-[11px] font-mono text-zinc-400">05</span>
+                            <h3 class="editorial-subheading text-base font-bold mt-1 group-hover:text-primary-500 transition-colors">Business Cards</h3>
+                            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-2 leading-relaxed">
+                                Textured stock cards, foil stamping specs, and double-sided stationery.
+                            </p>
+                        </div>
+                        <span class="mt-4 text-xs font-semibold text-primary-500 flex items-center gap-1.5">
+                            <span>Open Card Tab</span>
+                            <i class="fas fa-arrow-right text-[10px]"></i>
+                        </span>
+                    </a>
+                </div>
+
+                <!-- Clean Design Tools Strip -->
+                <div class="glass-card rounded-2xl p-6 sm:p-7">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                        <div>
+                            <p class="text-xs font-mono uppercase tracking-wider text-zinc-400">Primary Software</p>
+                            <h3 class="editorial-subheading text-lg font-bold mt-0.5">Design Tools</h3>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 flex-1 lg:max-w-3xl">
+                            <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/70">
+                                <span class="w-6 h-6 rounded bg-[#330000] text-[#FF9A00] font-bold text-xs flex items-center justify-center shrink-0">Ai</span>
+                                <span class="text-xs sm:text-sm font-semibold">Adobe Illustrator</span>
+                            </div>
+
+                            <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/70">
+                                <span class="w-6 h-6 rounded bg-[#001E36] text-[#31A8FF] font-bold text-xs flex items-center justify-center shrink-0">Ps</span>
+                                <span class="text-xs sm:text-sm font-semibold">Adobe Photoshop</span>
+                            </div>
+
+                            <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/70">
+                                <span class="w-6 h-6 rounded bg-zinc-900 text-emerald-400 font-bold text-xs flex items-center justify-center shrink-0"><i class="fab fa-figma"></i></span>
+                                <span class="text-xs sm:text-sm font-semibold">Figma</span>
+                            </div>
+
+                            <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/70">
+                                <span class="w-6 h-6 rounded bg-[#49021F] text-[#FF3366] font-bold text-xs flex items-center justify-center shrink-0">Id</span>
+                                <span class="text-xs sm:text-sm font-semibold">Adobe InDesign</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             5. DIRECT CONTACT SECTION
+             ========================================== -->
+        <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-zinc-200/70 dark:border-zinc-800/70">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    <!-- Direct Contact Info & Social Links -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div>
+                            <span class="text-primary-500 font-mono font-medium text-xs uppercase tracking-widest">Contact</span>
+                            <h2 class="editorial-subheading text-3xl sm:text-4xl font-extrabold mt-1.5">Let's Work <span class="font-serif italic font-normal text-primary-500">Together</span></h2>
+                            <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-3 leading-relaxed">
+                                Have a logo, brand identity, poster, packaging, or stationery project in mind? Send a message directly using the form.
+                            </p>
+                        </div>
+
+                        <div class="glass-card rounded-2xl p-5 space-y-4">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-primary-500/10 text-primary-500 flex items-center justify-center shrink-0">
+                                    <i class="fas fa-envelope text-sm"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-zinc-500 dark:text-zinc-400">Email</p>
+                                    <p class="text-sm font-semibold">siddiquiz2007@gmail.com</p>
+                                </div>
+                            </div>
+
+                            <div class="pt-4 border-t border-zinc-200 dark:border-zinc-800">
+                                <p class="text-xs font-mono uppercase tracking-wider text-zinc-400 mb-3">Social Links</p>
+                                <div class="flex items-center gap-2.5">
+                                    <a href="https://behance.net" target="_blank" rel="noopener noreferrer" aria-label="Behance" class="w-10 h-10 rounded-xl border border-zinc-200 dark:border-zinc-700 flex items-center justify-center hover:bg-primary-600 hover:text-white hover:border-primary-600 transition-all">
+                                        <i class="fab fa-behance text-sm"></i>
+                                    </a>
+                                    <a href="https://dribbble.com" target="_blank" rel="noopener noreferrer" aria-label="Dribbble" class="w-10 h-10 rounded-xl border border-zinc-200 dark:border-zinc-700 flex items-center justify-center hover:bg-primary-600 hover:text-white hover:border-primary-600 transition-all">
+                                        <i class="fab fa-dribbble text-sm"></i>
+                                    </a>
+                                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-xl border border-zinc-200 dark:border-zinc-700 flex items-center justify-center hover:bg-primary-600 hover:text-white hover:border-primary-600 transition-all">
+                                        <i class="fab fa-instagram text-sm"></i>
+                                    </a>
+                                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-10 h-10 rounded-xl border border-zinc-200 dark:border-zinc-700 flex items-center justify-center hover:bg-primary-600 hover:text-white hover:border-primary-600 transition-all">
+                                        <i class="fab fa-linkedin-in text-sm"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Simple Project Inquiry Form -->
+                    <div class="lg:col-span-7">
+                        <form id="contact-form" novalidate class="glass-card rounded-3xl p-6 sm:p-8 space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="name" class="block text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">Name *</label>
+                                    <input type="text" id="name" name="name" placeholder="Your name" required
+                                        class="w-full px-4 py-3 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all text-sm">
+                                    <p id="name-error" class="hidden text-xs text-rose-500 mt-1.5 font-medium">Please enter your name.</p>
+                                </div>
+
+                                <div>
+                                    <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">Email *</label>
+                                    <input type="email" id="email" name="email" placeholder="you@example.com" required
+                                        class="w-full px-4 py-3 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all text-sm">
+                                    <p id="email-error" class="hidden text-xs text-rose-500 mt-1.5 font-medium">Please enter a valid email address.</p>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="project-type" class="block text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">Design Specialty *</label>
+                                <select id="project-type" name="project-type"
+                                    class="w-full px-4 py-3 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all text-sm">
+                                    <option value="Logo Design">Logo Design</option>
+                                    <option value="Branding">Brand Identity</option>
+                                    <option value="Poster Design">Poster Design</option>
+                                    <option value="Packaging">Packaging Design</option>
+                                    <option value="Business Card Design">Business Card Design</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">Project Details *</label>
+                                <textarea id="message" name="message" rows="4" placeholder="Tell me briefly about your project..." required
+                                    class="w-full px-4 py-3 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all text-sm resize-none"></textarea>
+                                <p id="message-error" class="hidden text-xs text-rose-500 mt-1.5 font-medium">Please enter at least 10 characters.</p>
+                            </div>
+
+                            <button type="submit" id="submit-btn" class="w-full py-3.5 px-6 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 hover:bg-primary-600 dark:hover:bg-primary-500 dark:hover:text-white font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                                <span>Send Message</span>
+                                <i class="fas fa-paper-plane text-xs"></i>
+                            </button>
+
+                            <div id="form-feedback" class="hidden p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-sm font-medium flex items-center gap-2.5">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Message sent! Thank you for reaching out.</span>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="border-t border-zinc-200 dark:border-zinc-800 py-7 px-4 sm:px-6 lg:px-8 text-xs text-zinc-500 dark:text-zinc-400">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p>&copy; <span id="current-year"></span> GRAPHIST.FOUNDRY</p>
+            <p class="font-mono">Graphic &amp; Brand Identity Design</p>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         CASE STUDY LIGHTBOX MODAL
+         ========================================== -->
+    <div id="case-study-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6">
+        <div id="modal-backdrop" class="fixed inset-0 bg-zinc-950/75 backdrop-blur-sm"></div>
+        
+        <div class="relative z-10 w-full max-w-3xl max-h-[90vh] overflow-y-auto glass-card rounded-3xl shadow-2xl">
+            <div class="relative h-60 sm:h-72 overflow-hidden bg-zinc-900" id="modal-artwork-stage"></div>
+
+            <button id="close-modal" aria-label="Close Case Study" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-zinc-950/75 text-white hover:bg-primary-600 transition-colors flex items-center justify-center">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="p-6 sm:p-8 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span id="modal-category" class="text-xs font-mono font-bold uppercase tracking-wider text-primary-500"></span>
+                        <h3 id="modal-title" class="editorial-subheading text-2xl sm:text-3xl font-extrabold mt-1"></h3>
+                    </div>
+                    <span id="modal-client" class="px-3.5 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-xs font-mono font-semibold"></span>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-zinc-400 mb-2">Brief &amp; Concept</h4>
+                    <p id="modal-brief" class="text-zinc-600 dark:text-zinc-300 text-sm sm:text-base leading-relaxed"></p>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-zinc-400">Color Palette (Click to Copy HEX)</h4>
+                        <span id="copy-toast" class="hidden text-xs font-mono font-semibold text-emerald-500"><i class="fas fa-check mr-1"></i>Copied!</span>
+                    </div>
+                    <div id="modal-swatches" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                    <div class="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800">
+                        <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Typography</h4>
+                        <p id="modal-typography" class="text-sm font-semibold"></p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800">
+                        <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Deliverables</h4>
+                        <p id="modal-deliverables" class="text-sm font-semibold"></p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                    <a id="modal-inquire-btn" href="#contact" class="flex-1 py-3 px-5 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 hover:bg-primary-600 dark:hover:bg-primary-500 dark:hover:text-white font-semibold text-sm text-center transition-all">
+                        Inquire About Similar Work
+                    </a>
+                    <button id="modal-done-btn" type="button" class="py-3 px-6 rounded-xl border border-zinc-300 dark:border-zinc-700 hover:border-primary-500 font-semibold text-sm text-center transition-colors">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            /* ------------------------------------------
+               1. DARK / LIGHT THEME TOGGLE
+               ------------------------------------------ */
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const themeIcon = document.getElementById('theme-icon');
+            const htmlEl = document.documentElement;
+
+            const savedTheme = localStorage.getItem('studiok-theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                htmlEl.classList.add('dark');
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+            }
+
+            themeToggleBtn.addEventListener('click', () => {
+                htmlEl.classList.toggle('dark');
+                const isDark = htmlEl.classList.contains('dark');
+                localStorage.setItem('studiok-theme', isDark ? 'dark' : 'light');
+                themeIcon.classList.toggle('fa-moon', !isDark);
+                themeIcon.classList.toggle('fa-sun', isDark);
+            });
+
+            /* ------------------------------------------
+               2. MOBILE NAVIGATION MENU
+               ------------------------------------------ */
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+            const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                const isOpen = !mobileMenu.classList.contains('hidden');
+                mobileMenuIcon.classList.toggle('fa-bars', !isOpen);
+                mobileMenuIcon.classList.toggle('fa-times', isOpen);
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuIcon.classList.replace('fa-times', 'fa-bars');
+                });
+            });
+
+            /* ------------------------------------------
+               3. PORTFOLIO PROJECTS (UNIQUE IDs 1-35)
+               ------------------------------------------ */
+            const designProjects = [
+                // 1. LOGO DESIGN (IDs 1 - 12)
+                {
+                    id: 1,
+                    title: 'BYTEAU',
+                    category: 'logo',
+                    categoryLabel: 'Logo Design',
+                    client: 'Byteau',
+                    shortDesc: 'Angular code-bracket emblem with bold deep-navy wordmark and "Turning Bytes Into Solutions" tagline.',
+                    brief: 'Tech identity for Byteau combining a geometric bracket-and-hexagon emblem, strong deep-navy display typography, and the tagline "Turning Bytes Into Solutions" on a clean white backdrop.',
+                    colors: [
+                        { name: 'Crisp White', hex: '#FFFFFF' },
+                        { name: 'Deep Navy', hex: '#08155A' },
+                        { name: 'Jet Black', hex: '#050505' },
+                        { name: 'Slate Indigo', hex: '#1E2C73' }
+                    ],
+                    typography: 'Wide Geometric Sans & Clean Tagline',
+                    deliverables: 'Primary Logo Lockup, Bracket Icon Mark, Monochrome Variants, Brand & Digital Assets',
+                    artworkSVG: `<img src="images/1.png" alt="Byteau Logo" class="w-full h-full object-contain p-3 bg-white">`
+                },
+                {
+                    id: 2,
+                    title: 'MAZGEAR ONLINE',
+                    category: 'logo',
+                    categoryLabel: 'Logo Design',
+                    client: 'Mazgear Online',
+                    shortDesc: 'Interlocking monogram emblem with warm burnt-orange to deep navy gradient and bold wordmark.',
+                    brief: 'Brand mark for Mazgear Online combining continuous curved monogram geometry, a burnt-orange to navy gradient transition, and the tagline "EVERY SECOND COUNTS, MAKE IT STYLE" on a white backdrop.',
+                    colors: [
+                        { name: 'Crisp White', hex: '#FFFFFF' },
+                        { name: 'Burnt Orange', hex: '#EA6B14' },
+                        { name: 'Deep Navy', hex: '#0E295E' },
+                        { name: 'Mahogany Blend', hex: '#6F362D' }
+                    ],
+                    typography: 'Geometric Sans & Condensed Tagline',
+                    deliverables: 'Primary Logo Lockup, Monogram Icon, Gradient & Flat Variants, Social Profile Assets',
+                    artworkSVG: `<img src="images/2.png" alt="Mazgear Online Logo" class="w-full h-full object-contain p-3 bg-white">`
+                },
+                {
+                    id: 3,
+                    title: 'AUROLA',
+                    category: 'logo',
+                    categoryLabel: 'Logo Design',
+                    client: 'Aurola',
+                    shortDesc: 'Luxury timepiece wordmark with a golden pocket-watch "O", four-petal emblem, and "Timeless Luxury" tagline.',
+                    brief: 'Identity mark for Aurola combining a four-petal diamond emblem, a vertical gold divider, tall sans-serif wordmark with an integrated clock dial and crown on the letter O, and the tagline "Timeless Luxury".',
+                    colors: [
+                        { name: 'Crisp White', hex: '#FFFFFF' },
+                        { name: 'Champagne Gold', hex: '#E89B3C' },
+                        { name: 'Warm Amber', hex: '#F3B44B' },
+                        { name: 'Bronze Gold', hex: '#C67B24' }
+                    ],
+                    typography: 'Tall Condensed Sans & Refined Tagline',
+                    deliverables: 'Primary Logo Lockup, Emblem Icon, Gold & Monochrome Variants, Luxury Packaging Assets',
+                    artworkSVG: `<img src="images/3.png" alt="Aurola Timeless Luxury Logo" class="w-full h-full object-contain p-3 bg-white">`
+                },
+                {
+                    id: 4,
+                    title: 'VELORUS FRAGRANCE',
+                    category: 'logo',
+                    categoryLabel: 'Logo Design',
+                    client: 'Velorus Fragrance',
+                    shortDesc: 'Inverted geometric perfume bottle monogram paired with delicate editorial serif wordmark.',
+                    brief: 'Luxury fragrance identity featuring a hexagonal cap mark, angular bottle silhouette, vertical divider, and refined serif typography on a clean white backdrop.',
+                    colors: [
+                        { name: 'Crisp White', hex: '#FFFFFF' },
+                        { name: 'Coral Blush', hex: '#F88379' },
+                        { name: 'Midnight Navy', hex: '#0D132B' },
+                        { name: 'Soft Rose', hex: '#E57368' }
+                    ],
+                    typography: 'Editorial Serif & Geometric Sans',
+                    deliverables: 'Primary Logo Lockup, Monogram Mark, Monochrome Variants, Brand Guidelines',
+                    artworkSVG: `<img src="images/4.png" alt="Velorus Fragrance Logo" class="w-full h-full object-contain p-3 bg-white">`
+                },
+                {
+                    id: 5,
+                    title: 'FIXI BUILDER',
+                    category: 'logo',
+                    categoryLabel: 'Logo Design',
+                    client: 'Fixi Builder',
+                    shortDesc: 'Structural crane mast and jib emblem integrated with bold wordmark and tagline on a clean white canvas.',
+                    brief: 'Construction identity for Fixi Builder built around a sand-gold truss crane and hook rising through the wordmark, paired with the tagline "Our Responsibility, Your happiness" on a crisp white backdrop.',
+                    colors: [
+                        { name: 'Crisp White', hex: '#FFFFFF' },
+                        { name: 'Truss Gold', hex: '#EAB57A' },
+                        { name: 'Carbon Black', hex: '#0E0E0E' },
+                        { name: 'Soft Sand', hex: '#F3D8B8' }
+                    ],
+                    typography: 'Heavy Display & Light Geometric Sans',
+                    deliverables: 'Primary Logo Lockup, Crane Emblem Mark, Monochrome Variants, Brand & Signage Assets',
+                    artworkSVG: `<img src="images/5.png" alt="Fixi Builder Logo" class="w-full h-full object-contain p-3 bg-white">`
+                },
+                {
+                    id: 6,
+                    title: 'DIGISPHERE',
+                    category: 'logo',
+                    categoryLabel: 'Logo Design',
+                    client: 'Digisphere',
+                    shortDesc: 'Interlocking monogram shield emblem with bold red and golden-yellow digital branding.',
+                    brief: 'Modern tech identity for Digisphere combining a geometric interlocking monogram inside a shield framework, accompanied by dynamic red and yellow typography with the tagline "SHAPING TOMORROW\'S DIGITAL LANDSCAPE".',
+                    colors: [
+                        { name: 'Crisp White', hex: '#FFFFFF' },
+                        { name: 'Electric Red', hex: '#E51B13' },
+                        { name: 'Golden Yellow', hex: '#F5B800' },
+                        { name: 'Crimson Edge', hex: '#C4140D' }
+                    ],
+                    typography: 'Heavy Geometric Sans & Bold Display',
+                    deliverables: 'Primary Logo Lockup, Shield Monogram Icon, Color System, Brand Presentation Assets',
+                    artworkSVG: `<img src="images/6.png" alt="Digisphere Logo" class="w-full h-full object-contain p-3 bg-white">`
+                },
+                {
+                    id: 7,
+                    title: 'TAALLUM ONLINE ISLAMIC ACADEMY',
+                    category: 'logo',
+                    categoryLabel: 'Logo Design',
+                    client: 'Taallum Online Islamic Academy',
+                    shortDesc: 'Geometric Arabic-inspired emblem with a central minaret, crescent dome, and open book motif.',
+                    brief: 'Identity mark for Taallum Online Islamic Academy combining bold golden and dark-brown geometric forms, a central minaret with crescent moon, and an open book mark above "TAALLUM — Online Islamic Academy".',
+                    colors: [
+                        { name: 'Crisp White', hex: '#FFFFFF' },
+                        { name: 'Amber Gold', hex: '#E6AF2E' },
+                        { name: 'Espresso Dark', hex: '#231A10' },
+                        { name: 'Warm Ochre', hex: '#D49B20' }
+                    ],
+                    typography: 'Geometric Display & Clean Sans',
+                    deliverables: 'Primary Logo Lockup, Minaret Emblem Icon, Digital & Social Assets, Brand Guidelines',
+                    artworkSVG: `<img src="images/7.png" alt="Taallum Online Islamic Academy Logo" class="w-full h-full object-contain p-3 bg-white">`
+                },
+                {
+                    id: 8,
+                    title: 'STATIONERY HAVEN',
+                    category: 'logo',
+                    categoryLabel: 'Logo Design',
+                    client: 'Stationery Haven',
+                    shortDesc: 'Monogram pencil-tip crest emblem combining "S" and "H" with refined serif typography.',
+                    brief: 'Crafted identity for Stationery Haven merging monogram letters S and H into a vertical pencil nib silhouette, paired with elegant gold and black serif typography and the tagline "WRITING THE FUTURE, ONE PAGE AT A TIME".',
+                    colors: [
+                        { name: 'Crisp White', hex: '#FFFFFF' },
+                        { name: 'Rich Charcoal', hex: '#0D0D0D' },
+                        { name: 'Antique Gold', hex: '#C49B55' },
+                        { name: 'Muted Gold', hex: '#A98241' }
+                    ],
+                    typography: 'Editorial Serif & Condensed Display',
+                    deliverables: 'Primary Logo Lockup, Pencil Monogram Mark, Stationery & Packaging Assets, Brand Guide',
+                    artworkSVG: `<img src="images/8.png" alt="Stationery Haven Logo" class="w-full h-full object-contain p-3 bg-white">`
+                },
+                {
+                    id: 9,
+                    title: 'VELOCITY VIBES',
+                    category: 'logo',
+                    categoryLabel: 'Logo Design',
+                    client: 'Velocity Vibes',
+                    shortDesc: 'Oval-framed front motorcycle headlamp and handlebars emblem with bold wordmark and tagline.',
+                    brief: 'Automotive and riding identity for Velocity Vibes featuring a front motorcycle headlight, handlebars, and fork silhouette inside a double-ring oval badge above bold typography and "FEEL THE WIND. OWN THE RIDE".',
+                    colors: [
+                        { name: 'Crisp White', hex: '#FFFFFF' },
+                        { name: 'Bronze Tan', hex: '#B69B6A' },
+                        { name: 'Jet Black', hex: '#0A0A0A' },
+                        { name: 'Amber Beam', hex: '#E67E12' }
+                    ],
+                    typography: 'Condensed Display & Stylized Tagline',
+                    deliverables: 'Primary Logo Lockup, Badge Emblem, Apparel & Sticker Assets, Brand Guidelines',
+                    artworkSVG: `<img src="images/9.png" alt="Velocity Vibes Logo" class="w-full h-full object-contain p-3 bg-white">`
+                },
+                {
+                    id: 10,
+                    title: 'SKY RUSH',
+                    category: 'logo',
+                    categoryLabel: 'Logo Design',
+                    client: 'Sky Rush',
+                    shortDesc: 'Dynamic winged-bird mark, flight-path trail into the letter "R", and sleek aircraft silhouette.',
+                    brief: 'Fast-paced aviation and logistics identity for Sky Rush featuring vermilion and slate-charcoal typography, a soaring bird wing integrated with "Y", and a continuous contrail leading to an airplane icon.',
+                    colors: [
+                        { name: 'Crisp White', hex: '#FFFFFF' },
+                        { name: 'Vermilion Red', hex: '#E64A2E' },
+                        { name: 'Slate Charcoal', hex: '#373D42' },
+                        { name: 'Deep Coral', hex: '#C93B22' }
+                    ],
+                    typography: 'Bold Geometric Sans & Custom Flight Wordmark',
+                    deliverables: 'Primary Logo Lockup, Flight Emblem, Monochrome Variants, Brand & Digital Assets',
+                    artworkSVG: `<img src="images/10.png" alt="Sky Rush Logo" class="w-full h-full object-contain p-3 bg-white">`
+                },
+                {
+                    id: 11,
+                    title: 'USMAN LOOMS',
+                    category: 'logo',
+                    categoryLabel: 'Logo Design',
+                    client: 'Usman Looms',
+                    shortDesc: 'Diamond woven textile pattern mark paired with vertical divider and classic serif wordmark.',
+                    brief: 'Textile brand identity for Usman Looms featuring a geometric woven weave grid on the left, a vertical divider line, and classic olive-gold and charcoal serif typography with "Woven with Passion By" on a clean white backdrop.',
+                    colors: [
+                        { name: 'Crisp White', hex: '#FFFFFF' },
+                        { name: 'Olive Gold', hex: '#A89B5B' },
+                        { name: 'Charcoal Olive', hex: '#3B3B2A' },
+                        { name: 'Warm Sand', hex: '#C6AE7A' }
+                    ],
+                    typography: 'Classic Serif & Script Accent',
+                    deliverables: 'Primary Logo Lockup, Woven Pattern Mark, Fabric & Packaging Assets, Brand Guide',
+                    artworkSVG: `<img src="images/11.png" alt="Usman Looms Logo" class="w-full h-full object-contain p-3 bg-white">`
+                },
+                {
+                    id: 12,
+                    title: 'BURGER STREET',
+                    category: 'logo',
+                    categoryLabel: 'Logo Design',
+                    client: 'Burger Street',
+                    shortDesc: 'Bold, playful burger icon with a dynamic shadow and vibrant color scheme.',
+                    brief: 'Fast-food brand identity for Burger Street featuring a bold, stylized burger icon with a dynamic shadow and a vibrant color scheme of fiery red and golden yellow.',
+                    colors: [
+                        { name: 'Crisp White', hex: '#FFFFFF' },
+                        { name: 'Fiery Red', hex: '#E53935' },
+                        { name: 'Golden Yellow', hex: '#F6E05E' },
+                        { name: 'Dark Charcoal', hex: '#2D3748' }
+                    ],
+                    typography: 'Bold Geometric Sans & Custom Burger Wordmark',
+                    deliverables: 'Primary Logo Lockup, Burger Emblem, Monochrome Variants, Brand & Digital Assets',
+                    artworkSVG: `<img src="images/12.png" alt="Burger Street Logo" class="w-full h-full object-contain p-3 bg-white">`
+                },
+
+                // 2. BRAND IDENTITY (IDs 13 - 18)
+                {
+                    id: 13,
+                    title: 'ZARF EID FESTIVAL — BRAND IDENTITY',
+                    category: 'branding',
+                    categoryLabel: 'Branding',
+                    client: 'Zarf Eid Festival',
+                    shortDesc: 'Festive olive and cream brand identity sheet featuring logo variations, color swatches, typography, and packaging mockups.',
+                    brief: 'Brand identity system for Zarf Eid Festival including primary and secondary lantern marks, color palette (#1E280D, #8B9A2A, #FAF7EE), serif and sans typography specimens, gift box and tote bag mockups, and a 5-star review block.',
+                    colors: [
+                        { name: 'Deep Olive', hex: '#1E280D' },
+                        { name: 'Warm Olive', hex: '#8B9A2A' },
+                        { name: 'Off-White Cream', hex: '#FAF7EE' }
+                    ],
+                    typography: 'Classic Serif & Clean Sans',
+                    deliverables: 'Brand Identity Sheet, Logo Variations, Packaging & Review Mockups',
+                    artworkSVG: `<div class="w-full h-full flex items-center justify-center bg-zinc-950 p-2"><img src="images/branding/br1.jpeg" alt="Zarf Eid Festival Brand Identity" class="max-w-full max-h-full w-auto h-auto object-contain rounded-lg"></div>`
+                },
+                {
+                    id: 14,
+                    title: 'SIGHT OPTICIAN — BRAND IDENTITY',
+                    category: 'branding',
+                    categoryLabel: 'Branding',
+                    client: 'Sight Optician',
+                    shortDesc: 'Editorial optical brand identity sheet with monogram variations, brass and charcoal palette, type specimens, and case mockups.',
+                    brief: 'Brand identity system for Sight Optician ("CLEAR VISION, PERFECT STYLE") featuring primary and secondary marks, palette (#1A1F24, #C69C53, #F5F2EB), Playfair Display and Inter specimens, case and box mockups, and a 5-star review card.',
+                    colors: [
+                        { name: 'Deep Charcoal', hex: '#1A1F24' },
+                        { name: 'Brass Gold', hex: '#C69C53' },
+                        { name: 'Warm Alabaster', hex: '#F5F2EB' }
+                    ],
+                    typography: 'Playfair Display & Inter',
+                    deliverables: 'Brand Identity Sheet, Logo Variations, Eyewear Case & Box Mockups',
+                    artworkSVG: `<div class="w-full h-full flex items-center justify-center bg-zinc-950 p-2"><img src="images/branding/br2.jpeg" alt="Sight Optician Brand Identity" class="max-w-full max-h-full w-auto h-auto object-contain rounded-lg"></div>`
+                },
+                {
+                    id: 15,
+                    title: 'TREND BOOST — BRAND IDENTITY',
+                    category: 'branding',
+                    categoryLabel: 'Branding',
+                    client: 'Trend Boost',
+                    shortDesc: 'Bold charcoal and blaze orange brand identity sheet with logo lockups, color swatches, typography, and campaign mockups.',
+                    brief: 'Brand identity system for Trend Boost ("BOOST YOUR BRAND, RIDE THE TRENDS") featuring logo variations, palette (#141418, #FF5A1F, #F6F5F2), display and sans type specimens, campaign and business card mockups, and a review card.',
+                    colors: [
+                        { name: 'Deep Charcoal', hex: '#141418' },
+                        { name: 'Blaze Orange', hex: '#FF5A1F' },
+                        { name: 'Studio White', hex: '#F6F5F2' }
+                    ],
+                    typography: 'Bold Display & Inter',
+                    deliverables: 'Brand Identity Sheet, Logo Variations, Business & Campaign Mockups',
+                    artworkSVG: `<div class="w-full h-full flex items-center justify-center bg-zinc-950 p-2"><img src="images/branding/br3.jpeg" alt="Trend Boost Brand Identity" class="max-w-full max-h-full w-auto h-auto object-contain rounded-lg"></div>`
+                },
+                {
+                    id: 16,
+                    title: 'VELOCITY VIBES — BRAND IDENTITY',
+                    category: 'branding',
+                    categoryLabel: 'Branding',
+                    client: 'Velocity Vibes',
+                    shortDesc: 'Olive, warm sand, and amber riding brand identity sheet with emblem variations, type specimens, and gear mockups.',
+                    brief: 'Brand identity system for Velocity Vibes ("FEEL THE WIND. OWN THE RIDE") featuring emblem variations, palette (#242718, #C9B596, #E87A1E), display and sans specimens, cap and metal tag mockups, and a 5-star review card.',
+                    colors: [
+                        { name: 'Deep Olive', hex: '#242718' },
+                        { name: 'Warm Sand', hex: '#C9B596' },
+                        { name: 'Sunset Amber', hex: '#E87A1E' }
+                    ],
+                    typography: 'Condensed Display & Clean Sans',
+                    deliverables: 'Brand Identity Sheet, Emblem Variations, Cap & Metal Tag Mockups',
+                    artworkSVG: `<div class="w-full h-full flex items-center justify-center bg-zinc-950 p-2"><img src="images/branding/br4.jpeg" alt="Velocity Vibes Brand Identity" class="max-w-full max-h-full w-auto h-auto object-contain rounded-lg"></div>`
+                },
+                {
+                    id: 17,
+                    title: 'AL-MUS QURAN ACADEMY — BRAND IDENTITY',
+                    category: 'branding',
+                    categoryLabel: 'Branding',
+                    client: 'Al-Mus Quran Academy',
+                    shortDesc: 'Charcoal, warm gold, and alabaster cream brand identity sheet with logo variations, type specimens, and study mockups.',
+                    brief: 'Brand identity system for Al-Mus Quran Academy featuring primary logo, gold lockup, and monogram mark, palette (#1A1A1A, #C69C48, #FAF5E4), primary display and secondary body specimens, study notebook and cotton tote bag mockups, and a 5-star review card.',
+                    colors: [
+                        { name: 'Deep Charcoal', hex: '#1A1A1A' },
+                        { name: 'Warm Gold', hex: '#C69C48' },
+                        { name: 'Alabaster Cream', hex: '#FAF5E4' }
+                    ],
+                    typography: 'Editorial Serif & Geometric Sans',
+                    deliverables: 'Brand Identity Sheet, Logo Variations, Notebook & Tote Bag Mockups',
+                    artworkSVG: `<div class="w-full h-full flex items-center justify-center bg-zinc-950 p-2"><img src="images/branding/br5.jpeg" alt="Al-Mus Quran Academy Brand Identity" class="max-w-full max-h-full w-auto h-auto object-contain rounded-lg"></div>`
+                },
+                {
+                    id: 18,
+                    title: 'AUROLA — BRAND IDENTITY',
+                    category: 'branding',
+                    categoryLabel: 'Branding',
+                    client: 'Aurola',
+                    shortDesc: 'Deep crimson, warm gold, and alabaster brand identity sheet with emblem lockups, Playfair Display & Inter, and gift mockups.',
+                    brief: 'Brand identity system for Aurola ("Timeless Luxury") featuring primary and secondary lockups, palette (#6E1713, #D99B38, #FAF5EC), Playfair Display and Inter specimens, gift box and shopping bag mockups, and a 5-star review card.',
+                    colors: [
+                        { name: 'Deep Crimson', hex: '#6E1713' },
+                        { name: 'Warm Gold', hex: '#D99B38' },
+                        { name: 'Warm Alabaster', hex: '#FAF5EC' }
+                    ],
+                    typography: 'Playfair Display & Inter',
+                    deliverables: 'Brand Identity Sheet, Logo Variations, Gift Box & Shopping Bag Mockups',
+                    artworkSVG: `<div class="w-full h-full flex items-center justify-center bg-zinc-950 p-2"><img src="images/branding/br6.jpeg" alt="Aurola Brand Identity" class="max-w-full max-h-full w-auto h-auto object-contain rounded-lg"></div>`
+                },
+
+                // 3. POSTER DESIGN (IDs 19 - 27)
+                {
+                    id: 19,
+                    title: 'BLÜKS — COMMAND THE SILENCE POSTER',
+                    category: 'poster',
+                    categoryLabel: 'Poster Design',
+                    client: 'BLÜKS',
+                    shortDesc: 'Tactical military-inspired promotional poster for BLÜKS wireless headphones with bold display type.',
+                    brief: 'Promotional poster for BLÜKS Wireless Headphones featuring "COMMAND THE SILENCE", "BUILT TO SURVIVE THE ZONE", active noise cancellation details, and "SHOP NOW" callout.',
+                    colors: [
+                        { name: 'Olive Tactical', hex: '#4B5849' },
+                        { name: 'Smoke Slate', hex: '#3B4248' },
+                        { name: 'Signal Green', hex: '#77B838' },
+                        { name: 'Ash White', hex: '#ECEEEB' }
+                    ],
+                    typography: 'Condensed Display & Clean Sans',
+                    deliverables: 'Social & Print Ad Poster, Key Visual Asset',
+                    artworkSVG: `<div class="w-full h-full flex items-center justify-center bg-zinc-950 p-2"><img src="images/poster/p1.jpg" alt="BLÜKS Command The Silence Poster" class="max-w-full max-h-full w-auto h-auto object-contain rounded-lg"></div>`
+                },
+                {
+                    id: 20,
+                    title: 'PRADA MILANO — POWER BENEATH THE SURFACE',
+                    category: 'poster',
+                    categoryLabel: 'Poster Design',
+                    client: 'Prada Milano',
+                    shortDesc: 'Dark abyssal fragrance poster with dripping emerald display typography and ocean-depth visuals.',
+                    brief: 'Campaign poster for Prada Milano fragrance highlighting "POWER BENEATH THE SURFACE — A Fragrance Forged in the Dark Abyss" and "SHOP NOW" callout.',
+                    colors: [
+                        { name: 'Abyssal Green', hex: '#0F2A1E' },
+                        { name: 'Toxic Emerald', hex: '#52C426' },
+                        { name: 'Deep Slate', hex: '#182420' },
+                        { name: 'Mist Silver', hex: '#C6D4CE' }
+                    ],
+                    typography: 'Dripping Display & Editorial Script',
+                    deliverables: 'Digital Campaign Poster, Social Ad Creative',
+                    artworkSVG: `<div class="w-full h-full flex items-center justify-center bg-zinc-950 p-2"><img src="images/poster/p2.jpg" alt="Prada Milano Power Beneath The Surface Poster" class="max-w-full max-h-full w-auto h-auto object-contain rounded-lg"></div>`
+                },
+                {
+                    id: 21,
+                    title: 'STEP INTO YOUR EDGE — SNEAKER POSTER',
+                    category: 'poster',
+                    categoryLabel: 'Poster Design',
+                    client: 'Urban Performance',
+                    shortDesc: 'Teal and white sneaker campaign poster set against a dark rocky backdrop with key feature badges.',
+                    brief: 'Product poster featuring "STEP INTO YOUR EDGE — BUILT FOR EVERY MOVE", "NEW SEASON URBAN PERFORMANCE", and comfort/versatility highlights.',
+                    colors: [
+                        { name: 'Deep Teal', hex: '#145C5E' },
+                        { name: 'Rock Charcoal', hex: '#262B30' },
+                        { name: 'Crisp White', hex: '#F3F4F6' },
+                        { name: 'Stone Gray', hex: '#9CA3AF' }
+                    ],
+                    typography: 'Wide Geometric Sans & Clean Body',
+                    deliverables: 'Promotional Poster, Retail & Social Visual',
+                    artworkSVG: `<div class="w-full h-full flex items-center justify-center bg-zinc-950 p-2"><img src="images/poster/p3.jpg" alt="Step Into Your Edge Sneaker Poster" class="max-w-full max-h-full w-auto h-auto object-contain rounded-lg"></div>`
+                },
+                {
+                    id: 22,
+                    title: 'SAMOA — BUILT FOR THE EXTREME WATCH POSTER',
+                    category: 'poster',
+                    categoryLabel: 'Poster Design',
+                    client: 'SAMOA',
+                    shortDesc: 'High-impact sports watch poster with vibrant orange strap accents, rock debris, and rugged callouts.',
+                    brief: 'Action-focused poster for SAMOA sports watch featuring "BUILT FOR THE EXTREME — Adventure Ready. Performance Driven" and RUGGED / DURABLE / ACTIVE badges.',
+                    colors: [
+                        { name: 'Safety Orange', hex: '#F97316' },
+                        { name: 'Basalt Black', hex: '#141416' },
+                        { name: 'Ember Gold', hex: '#D97706' },
+                        { name: 'Dust Gray', hex: '#71717A' }
+                    ],
+                    typography: 'Italic Condensed Sans & Clean Body',
+                    deliverables: 'Product Launch Poster, Digital Ad Banner',
+                    artworkSVG: `<div class="w-full h-full flex items-center justify-center bg-zinc-950 p-2"><img src="images/poster/p4.jpg" alt="Samoa Built For The Extreme Watch Poster" class="max-w-full max-h-full w-auto h-auto object-contain rounded-lg"></div>`
+                },
+                {
+                    id: 23,
+                    title: 'AUROLA — JEWELLERY CAMPAIGN POSTER',
+                    category: 'poster',
+                    categoryLabel: 'Poster Design',
+                    client: 'Aurola Jewels',
+                    shortDesc: 'Deep forest green luxury jewellery poster showcasing gold and diamond earrings on a wooden plinth.',
+                    brief: 'Luxury poster for Aurola featuring "FOR YOUR JEWELLERY NEEDS?", "Timeless Luxury", four quality/certification icons, and aurolajewels.com.',
+                    colors: [
+                        { name: 'Forest Emerald', hex: '#0A3324' },
+                        { name: 'Champagne Gold', hex: '#D4A24C' },
+                        { name: 'Warm Oak', hex: '#C59546' },
+                        { name: 'Diamond White', hex: '#F8FAFC' }
+                    ],
+                    typography: 'Refined Display & Clean Sans-Serif',
+                    deliverables: 'Brand Poster, Social Media Campaign Visual',
+                    artworkSVG: `<div class="w-full h-full flex items-center justify-center bg-zinc-950 p-2"><img src="images/poster/p5.png" alt="Aurola Jewellery Campaign Poster" class="max-w-full max-h-full w-auto h-auto object-contain rounded-lg"></div>`
+                },
+                {
+                    id: 24,
+                    title: 'PIZZA STREET — JUST ONE BITE POSTER',
+                    category: 'poster',
+                    categoryLabel: 'Poster Design',
+                    client: 'Pizza Street',
+                    shortDesc: 'Rich crimson food poster highlighting a cheesy pizza slice pull, bold headline, and store contact details.',
+                    brief: 'Food promotional poster for Pizza Street featuring "Just One Bite? Impossible.", phone number 73391 09066, and address on a dark crimson backdrop.',
+                    colors: [
+                        { name: 'Crimson Velvet', hex: '#4A0707' },
+                        { name: 'Mustard Gold', hex: '#FACC15' },
+                        { name: 'Charcoal Base', hex: '#141414' },
+                        { name: 'Pure White', hex: '#FFFFFF' }
+                    ],
+                    typography: 'Bold Rounded Sans & Clean Caption',
+                    deliverables: 'Restaurant Promo Poster, Print & Digital Flyer',
+                    artworkSVG: `<div class="w-full h-full flex items-center justify-center bg-zinc-950 p-2"><img src="images/poster/p6.png" alt="Pizza Street Just One Bite Poster" class="max-w-full max-h-full w-auto h-auto object-contain rounded-lg"></div>`
+                },
+                {
+                    id: 25,
+                    title: 'TAALLUM — SADAQA POSTER',
+                    category: 'poster',
+                    categoryLabel: 'Poster Design',
+                    client: 'Taallum Online Islamic Academy',
+                    shortDesc: 'Islamic community poster with mosque silhouette, Urdu Sadaqa message, and date blocks.',
+                    brief: 'Community awareness poster for Taallum Online Islamic Academy featuring Urdu Sadaqa guidance, mosque arch framing, and date badges (30 July 2026 / Thursday / 16 Safar 1448).',
+                    colors: [
+                        { name: 'Soft Pastel Yellow', hex: '#F7F8B8' },
+                        { name: 'Antique Gold', hex: '#B8893A' },
+                        { name: 'Charcoal Silhouette', hex: '#1F1F1F' },
+                        { name: 'Ivory Cream', hex: '#FFFDF0' }
+                    ],
+                    typography: 'Urdu Nastaliq & Bold Sans Date Blocks',
+                    deliverables: 'Social Post & Print Poster',
+                    artworkSVG: `<div class="w-full h-full flex items-center justify-center bg-zinc-950 p-2"><img src="images/poster/p7.jpg" alt="Taallum Sadaqa Poster" class="max-w-full max-h-full w-auto h-auto object-contain rounded-lg"></div>`
+                },
+                {
+                    id: 26,
+                    title: 'TAALLUM — ADMISSION OPEN POSTER',
+                    category: 'poster',
+                    categoryLabel: 'Poster Design',
+                    client: 'Taallum Online Islamic Academy',
+                    shortDesc: 'Warm sand and gold geometric Islamic academy admission poster for 2026-27.',
+                    brief: 'Admission poster for Taallum Online Islamic Academy featuring "ADMISSION OPEN FOR 2026-27", Islamic education note, and contact number +923082396837.',
+                    colors: [
+                        { name: 'Warm Sand', hex: '#EAD0A6' },
+                        { name: 'Marigold Gold', hex: '#D99B26' },
+                        { name: 'Crisp White', hex: '#FFFFFF' },
+                        { name: 'Deep Charcoal', hex: '#27272A' }
+                    ],
+                    typography: 'Bold Display Sans & Clean Body',
+                    deliverables: 'Admission Poster, Social Media Announcement',
+                    artworkSVG: `<div class="w-full h-full flex items-center justify-center bg-zinc-950 p-2"><img src="images/poster/p8.jpg" alt="Taallum Admission Open Poster" class="max-w-full max-h-full w-auto h-auto object-contain rounded-lg"></div>`
+                },
+                {
+                    id: 27,
+                    title: 'VELOURS FRAGRANCE — 40% OFF POSTER',
+                    category: 'poster',
+                    categoryLabel: 'Poster Design',
+                    client: 'Velours Fragrance',
+                    shortDesc: 'Spotlight fragrance poster on a dark charcoal stage with a scannable QR code and 40% off badge.',
+                    brief: 'Promotional poster for Velours Fragrance featuring a overhead spotlight, dual black perfume bottles on dark stone, QR code, and "40% off" callout.',
+                    colors: [
+                        { name: 'Obsidian Gray', hex: '#1A1C1E' },
+                        { name: 'Spotlight White', hex: '#F8FAFC' },
+                        { name: 'Slate Shadow', hex: '#373B3E' },
+                        { name: 'Gold Trim', hex: '#C5A059' }
+                    ],
+                    typography: 'Script Serif, Marker Accent & Sans',
+                    deliverables: 'Promo Poster, QR Offer Graphic',
+                    artworkSVG: `<div class="w-full h-full flex items-center justify-center bg-zinc-950 p-2"><img src="images/poster/p9.jpg" alt="Velours Fragrance 40 Percent Off Poster" class="max-w-full max-h-full w-auto h-auto object-contain rounded-lg"></div>`
+                },
+
+                // 4. PACKAGING DESIGN (IDs 28 - 29)
+                {
+                    id: 28,
+                    title: 'VELOURS FRAGRANCE — PACKAGING DESIGN',
+                    category: 'packaging',
+                    categoryLabel: 'Packaging',
+                    client: 'Beauty Sight / Velours Fragrance',
+                    shortDesc: 'Embossed blush velvet fragrance box and glass perfume bottle studio mockup.',
+                    brief: 'Luxury packaging design for Velours Fragrance featuring a textured blush velvet rigid box with a triangular monogram patch and a heavy glass perfume bottle.',
+                    colors: [
+                        { name: 'Blush Rose', hex: '#D8B4B8' },
+                        { name: 'Charcoal Ink', hex: '#1F1D1E' },
+                        { name: 'Warm Sand', hex: '#EAE3DA' }
+                    ],
+                    typography: 'Classic Serif & Engraved Capitals',
+                    deliverables: 'Rigid Box Packaging, Glass Bottle & Studio Product Photography',
+                    artworkSVG: `<div class="w-full h-full flex items-center justify-center bg-zinc-950 p-2"><img src="images/pakedging/pa1.jpeg" alt="Velours Fragrance Packaging Design" class="max-w-full max-h-full w-auto h-auto object-contain rounded-lg"></div>`
+                },
+                {
+                    id: 29,
+                    title: 'EXTRA VIRGIN OLIVE OIL — PACKAGING DESIGN',
+                    category: 'packaging',
+                    categoryLabel: 'Packaging',
+                    client: 'Extravirgin Olive',
+                    shortDesc: 'Botanical olive hair nourishing oil bottle and carton box studio mockup.',
+                    brief: 'Packaging design for Extravirgin Olive Hair Nourishing Oil (50ML) featuring an amber pump bottle, illustrated olive leaf and fruit artwork, and matching carton box.',
+                    colors: [
+                        { name: 'Olive Green', hex: '#6F8429' },
+                        { name: 'Amber Glass', hex: '#5A2C16' },
+                        { name: 'Soft Stone', hex: '#E8E2D5' }
+                    ],
+                    typography: 'Editorial Serif & Clean Sans',
+                    deliverables: 'Carton Box Design, Bottle Label & Studio Product Photography',
+                    artworkSVG: `<div class="w-full h-full flex items-center justify-center bg-zinc-950 p-2"><img src="images/pakedging/pa2.jpeg" alt="Extra Virgin Olive Oil Packaging Design" class="max-w-full max-h-full w-auto h-auto object-contain rounded-lg"></div>`
+                },
+
+                // 5. BUSINESS CARD DESIGN (IDs 30 - 35)
+                {
+                    id: 30,
+                    title: 'ZARF — EID FESTIVAL BUSINESS CARD',
+                    category: 'business-card',
+                    categoryLabel: 'Business Card Design',
+                    client: 'Zarf Eid Festival',
+                    shortDesc: 'Double-sided festive business card featuring a gold lantern Z monogram, sage & forest tones, and contact strip.',
+                    brief: 'Print-ready business card set for Zarf Eid Festival (0300-1234321, zarf@gmail.com, Millenium Mall, Malir, Karachi) with gold trim borders and "Visit our site" callout.',
+                    colors: [
+                        { name: 'Sage Olive', hex: '#A9B78A' },
+                        { name: 'Deep Forest', hex: '#1E2414' },
+                        { name: 'Warm Gold', hex: '#C8A951' }
+                    ],
+                    typography: 'Editorial Serif & Clean Sans-Serif',
+                    deliverables: 'Print-Ready Front/Back PDF, Gold Foil Specs, 3D Mockup',
+                    artworkSVG: `<div class="bleed-box w-full h-full"><img src="images/card/b1.jpeg" alt="Zarf Eid Festival Business Card Mockup"></div>`
+                },
+                {
+                    id: 31,
+                    title: 'MAZGEAR ONLINE STORE — BUSINESS CARD',
+                    category: 'business-card',
+                    categoryLabel: 'Business Card Design',
+                    client: 'Mazgear Online Store',
+                    shortDesc: 'Double-sided retail business card featuring a bold red M mark, shopping doodle back, and WhatsApp/Community QR codes.',
+                    brief: 'Business card set for Mazgear Online Store (0345-0149270, @Mazgear / @Mazgear1, mazgear@gmail.com) with coral-sage front geometry and scannable QR codes on the reverse.',
+                    colors: [
+                        { name: 'Coral Red', hex: '#E53935' },
+                        { name: 'Sage Mist', hex: '#D8E3C8' },
+                        { name: 'Soft Lavender', hex: '#DCE0F0' }
+                    ],
+                    typography: 'Expressive Display & Clean Sans-Serif',
+                    deliverables: 'Print-Ready Front & Back (300 DPI, CMYK), QR Assets, 3D Mockup',
+                    artworkSVG: `<div class="bleed-box w-full h-full"><img src="images/card/b2.jpeg" alt="Mazgear Online Store Business Card Mockup"></div>`
+                },
+                {
+                    id: 32,
+                    title: 'ZAM ZAM REAL ESTATE & CARS DEALERS',
+                    category: 'business-card',
+                    categoryLabel: 'Business Card Design',
+                    client: 'Zam Zam Real Estate & Cars Dealers',
+                    shortDesc: 'Emerald green and gold foil real estate & auto dealership cards for Qari Muhammad Saleem.',
+                    brief: 'Business card design for Zam Zam Real Estate & Cars Dealers (Qari Muhammad Saleem, Property Consultant & Construction, L-745 Sector 22-B Shah Latif Town Karachi) covering Shah Latif, MDA-Scheme-1, Port Qasim, and Gulshan-e-Hadeed.',
+                    colors: [
+                        { name: 'Emerald Forest', hex: '#143D32' },
+                        { name: 'Champagne Gold', hex: '#D4AF37' },
+                        { name: 'Warm Slate', hex: '#2B302C' }
+                    ],
+                    typography: 'Geometric Sans & Condensed Display',
+                    deliverables: 'Print-Ready Files, Gold Foil Layer, 3D Mockup',
+                    artworkSVG: `<div class="bleed-box w-full h-full"><img src="images/card/b3.jpeg" alt="Zam Zam Real Estate & Cars Dealers Business Card Mockup"></div>`
+                },
+                {
+                    id: 33,
+                    title: 'MAZGEAR ONLINE STORE — GOLD FOIL EDITION',
+                    category: 'business-card',
+                    categoryLabel: 'Business Card Design',
+                    client: 'Mazgear Online Store',
+                    shortDesc: 'Matte black and gold foil luxury business cards paired with matching rigid box and wax-sealed envelope.',
+                    brief: 'Luxury stationery suite for Mazgear Online Store (0345-0149270) featuring gold geometric grid borders, "EVERY SECOND COUNTS, MAKE IT STYLE" tagline, and coordinated packaging.',
+                    colors: [
+                        { name: 'Matte Obsidian', hex: '#141414' },
+                        { name: 'Metallic Gold', hex: '#D8B25E' },
+                        { name: 'Charcoal Slate', hex: '#262626' }
+                    ],
+                    typography: 'Geometric Sans & Condensed Tagline',
+                    deliverables: 'Foil Print PDF, Box & Envelope Mockups, Brand Assets',
+                    artworkSVG: `<div class="bleed-box w-full h-full"><img src="images/card/b4.jpeg" alt="Mazgear Online Store Gold Foil Business Card Mockup"></div>`
+                },
+                {
+                    id: 34,
+                    title: 'AZAD PROPERTY & CONSTRUCTION — GOLD',
+                    category: 'business-card',
+                    categoryLabel: 'Business Card Design',
+                    client: 'Azad Property & Construction',
+                    shortDesc: 'Charcoal and golden-amber property & construction business cards with bold crane emblem.',
+                    brief: 'Business card design for Azad Property & Construction (+92 300 1234567, Azad Property.com, Islamabad & Karachi) featuring a golden accent band and "Your Property Our priority" headline.',
+                    colors: [
+                        { name: 'Charcoal Black', hex: '#161618' },
+                        { name: 'Amber Gold', hex: '#F5B800' },
+                        { name: 'Warm Sand', hex: '#E5B85C' }
+                    ],
+                    typography: 'Bold Geometric Sans & Clean Body',
+                    deliverables: 'Print-Ready Files, Social & Web Contact Layout',
+                    artworkSVG: `<div class="bleed-box w-full h-full"><img src="images/card/b5.jpeg" alt="Azad Property & Construction Gold Business Card Mockup"></div>`
+                },
+                {
+                    id: 35,
+                    title: 'AZAD PROPERTY & CONSTRUCTION — RED',
+                    category: 'business-card',
+                    categoryLabel: 'Business Card Design',
+                    client: 'Azad Property & Construction',
+                    shortDesc: 'High-contrast crimson red and dark graphite construction business cards with geometric frame.',
+                    brief: 'Business card design for Azad Property & Construction (+92 300 1234567, Azad Property.com, Islamabad & Karachi) in crimson red and dark graphite with "Your Property Our priority" messaging.',
+                    colors: [
+                        { name: 'Crimson Red', hex: '#E11D2A' },
+                        { name: 'Dark Graphite', hex: '#222428' },
+                        { name: 'Cream Accent', hex: '#F3E5AB' }
+                    ],
+                    typography: 'Bold Display & Clean Sans-Serif',
+                    deliverables: 'Print-Ready Files, 3D Stack Mockup',
+                    artworkSVG: `<div class="bleed-box w-full h-full"><img src="images/card/b6.jpeg" alt="Azad Property & Construction Red Business Card Mockup"></div>`
+                }
+            ];
+
+            const portfolioGrid = document.getElementById('portfolio-grid');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const specialtyJumpBtns = document.querySelectorAll('.specialty-jump-btn');
+
+            function setActiveFilter(filter) {
+                filterBtns.forEach(b => {
+                    const isMatch = b.dataset.filter === filter;
+                    b.classList.toggle('bg-primary-600', isMatch);
+                    b.classList.toggle('text-white', isMatch);
+                    b.classList.toggle('shadow-sm', isMatch);
+                    b.classList.toggle('glass-card', !isMatch);
+                });
+                renderPortfolio(filter);
+            }
+
+            function renderPortfolio(filter = 'logo') {
+                portfolioGrid.innerHTML = '';
+                const filtered = designProjects.filter(item => item.category === filter);
+
+                filtered.forEach(project => {
+                    const card = document.createElement('article');
+                    card.className = 'glass-card rounded-3xl overflow-hidden flex flex-col justify-between group cursor-pointer';
+                    card.innerHTML = `
+                        <div>
+                            <div class="relative h-56 overflow-hidden bg-zinc-900">
+                                <div class="w-full h-full group-hover:scale-105 transition-transform duration-500">
+                                    ${project.artworkSVG}
+                                </div>
+                                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-lg bg-zinc-950/75 backdrop-blur-md text-white text-[11px] font-mono font-medium">
+                                    ${project.categoryLabel}
+                                </span>
+                            </div>
+
+                            <div class="p-5 sm:p-6">
+                                <div class="flex items-center justify-between gap-2 mb-1.5">
+                                    <span class="text-xs font-mono text-zinc-400">${project.client}</span>
+                                    <div class="flex -space-x-1">
+                                        ${project.colors.map(c => `<span style="background-color:${c.hex}" title="${c.name} (${c.hex})" class="w-3.5 h-3.5 rounded-full ring-2 ring-white dark:ring-zinc-900"></span>`).join('')}
+                                    </div>
+                                </div>
+                                <h3 class="editorial-subheading text-lg sm:text-xl font-bold group-hover:text-primary-500 transition-colors">${project.title}</h3>
+                                <p class="text-zinc-600 dark:text-zinc-400 text-sm mt-2 leading-relaxed">
+                                    ${project.shortDesc}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="px-5 sm:px-6 pb-5 pt-1">
+                            <div class="pt-3.5 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-between text-xs font-semibold text-primary-500">
+                                <span>View Case Study</span>
+                                <i class="fas fa-arrow-up-right-from-square group-hover:translate-x-0.5 transition-transform"></i>
+                            </div>
+                        </div>
+                    `;
+                    card.addEventListener('click', () => openCaseStudy(project));
+                    portfolioGrid.appendChild(card);
+                });
+            }
+
+            renderPortfolio('logo');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => setActiveFilter(btn.dataset.filter));
+            });
+
+            specialtyJumpBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const targetFilter = btn.dataset.jumpFilter;
+                    if (targetFilter) setActiveFilter(targetFilter);
+                });
+            });
+
+            /* ------------------------------------------
+               4. CASE STUDY LIGHTBOX MODAL
+               ------------------------------------------ */
+            const modal = document.getElementById('case-study-modal');
+            const modalBackdrop = document.getElementById('modal-backdrop');
+            const closeModalBtn = document.getElementById('close-modal');
+            const modalDoneBtn = document.getElementById('modal-done-btn');
+            const modalInquireBtn = document.getElementById('modal-inquire-btn');
+            const copyToast = document.getElementById('copy-toast');
+            const projectTypeSelect = document.getElementById('project-type');
+
+            function copyHexToClipboard(hex) {
+                const tempInput = document.createElement('input');
+                tempInput.value = hex;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+
+                copyToast.textContent = `Copied ${hex}!`;
+                copyToast.classList.remove('hidden');
+                setTimeout(() => copyToast.classList.add('hidden'), 2000);
+            }
+
+            function openCaseStudy(project) {
+                document.getElementById('modal-artwork-stage').innerHTML = project.artworkSVG;
+                document.getElementById('modal-category').textContent = project.categoryLabel;
+                document.getElementById('modal-title').textContent = project.title;
+                document.getElementById('modal-client').textContent = project.client;
+                document.getElementById('modal-brief').textContent = project.brief;
+                document.getElementById('modal-typography').textContent = project.typography;
+                document.getElementById('modal-deliverables').textContent = project.deliverables;
+
+                if (projectTypeSelect) {
+                    projectTypeSelect.value = project.categoryLabel;
+                }
+
+                const swatchesContainer = document.getElementById('modal-swatches');
+                swatchesContainer.innerHTML = '';
+
+                project.colors.forEach(swatch => {
+                    const swatchBtn = document.createElement('button');
+                    swatchBtn.type = 'button';
+                    swatchBtn.className = 'p-2.5 rounded-2xl border border-zinc-200 dark:border-zinc-800 hover:border-primary-500 transition-all text-left group flex flex-col gap-2';
+                    swatchBtn.innerHTML = `
+                        <div class="w-full h-11 rounded-xl border border-black/10" style="background-color: ${swatch.hex}"></div>
+                        <div>
+                            <p class="text-xs font-bold truncate">${swatch.name}</p>
+                            <p class="text-[11px] font-mono text-zinc-400 group-hover:text-primary-500 flex items-center justify-between">
+                                <span>${swatch.hex}</span>
+                                <i class="far fa-copy text-[10px]"></i>
+                            </p>
+                        </div>
+                    `;
+                    swatchBtn.addEventListener('click', () => copyHexToClipboard(swatch.hex));
+                    swatchesContainer.appendChild(swatchBtn);
+                });
+
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeCaseStudy() {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }
+
+            closeModalBtn.addEventListener('click', closeCaseStudy);
+            modalDoneBtn.addEventListener('click', closeCaseStudy);
+            modalBackdrop.addEventListener('click', closeCaseStudy);
+            modalInquireBtn.addEventListener('click', closeCaseStudy);
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                    closeCaseStudy();
+                }
+            });
+
+            /* ------------------------------------------
+               5. CONTACT FORM VALIDATION
+               ------------------------------------------ */
+            const contactForm = document.getElementById('contact-form');
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('email');
+            const messageInput = document.getElementById('message');
+            const nameError = document.getElementById('name-error');
+            const emailError = document.getElementById('email-error');
+            const messageError = document.getElementById('message-error');
+            const feedbackBanner = document.getElementById('form-feedback');
+
+            function validateEmail(email) {
+                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            }
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                let isValid = true;
+
+                if (nameInput.value.trim().length < 2) {
+                    nameError.classList.remove('hidden');
+                    nameInput.classList.add('border-rose-500');
+                    isValid = false;
+                } else {
+                    nameError.classList.add('hidden');
+                    nameInput.classList.remove('border-rose-500');
+                }
+
+                if (!validateEmail(emailInput.value.trim())) {
+                    emailError.classList.remove('hidden');
+                    emailInput.classList.add('border-rose-500');
+                    isValid = false;
+                } else {
+                    emailError.classList.add('hidden');
+                    emailInput.classList.remove('border-rose-500');
+                }
+
+                if (messageInput.value.trim().length < 10) {
+                    messageError.classList.remove('hidden');
+                    messageInput.classList.add('border-rose-500');
+                    isValid = false;
+                } else {
+                    messageError.classList.add('hidden');
+                    messageInput.classList.remove('border-rose-500');
+                }
+
+                if (isValid) {
+                    const submitBtn = document.getElementById('submit-btn');
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> <span>Sending...</span>';
+
+                    setTimeout(() => {
+                        contactForm.reset();
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = '<span>Send Message</span> <i class="fas fa-paper-plane text-xs"></i>';
+                        feedbackBanner.classList.remove('hidden');
+
+                        setTimeout(() => {
+                            feedbackBanner.classList.add('hidden');
+                        }, 5000);
+                    }, 500);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
